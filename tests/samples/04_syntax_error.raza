@@ -1,0 +1,5 @@
+# syntax errors sample
+num a : 10
+num b : a + ;
+if (a > 5) [
+    sys.out(a);

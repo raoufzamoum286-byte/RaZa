@@ -1,0 +1,8 @@
+# semantic errors sample
+num a : 5;
+num a : 10;
+num bad : 3.14;
+num zero_div : a / 0;
+if (a) [
+    sys.out(missing_var);
+]

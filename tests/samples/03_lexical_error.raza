@@ -1,0 +1,4 @@
+# lexical errors sample
+num x : 12.34.56;
+num y : 5 @ 2;
+text msg : "unclosed string

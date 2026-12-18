@@ -1,0 +1,22 @@
+# compute sum from 1 to n
+num n : 0;
+num total : 0;
+num i : 1;
+bool active : true;
+
+sys.in(n);
+while (n > 0) [
+    total : total + n;
+    n : n - 1;
+]
+
+for (i : 1 to 5) [
+    sys.out(i);
+]
+
+/* check threshold */
+if (total >= 10) [
+    sys.out("large");
+] else [
+    sys.out(total);
+]

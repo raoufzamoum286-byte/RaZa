@@ -1,0 +1,12 @@
+# declarations and arithmetic operations
+num a : 10;
+num b : 3;
+num rem : a % b;
+dec ratio : a / 2.0;
+dec neg : -ratio + b;
+bool check : neg < ratio;
+text label : "result: " + "ok";
+
+sys.out(rem);
+sys.out(neg);
+sys.out(label);
