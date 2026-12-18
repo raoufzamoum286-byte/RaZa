@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RaZa Compiler</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-name">RaZa</span>
+      <span class="brand-sub">lexical, syntax &amp; semantic analyzer</span>
+    </div>
+    <div class="toolbar">
+      <label class="sr-only" for="sample-select">load sample</label>
+      <select id="sample-select" class="select">
+        <option value="">load sample...</option>
+      </select>
+      <button id="clear-btn" type="button" class="btn btn-secondary">clear</button>
+      <button id="analyze-btn" type="button" class="btn btn-primary">analyze</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="pane editor-pane" aria-label="source editor">
+      <div class="pane-header">
+        <span class="pane-title">source</span>
+        <span id="cursor-pos" class="meta-text">line 1, col 1</span>
+      </div>
+      <div class="editor-wrap">
+        <pre id="line-gutter" class="line-gutter" aria-hidden="true">1</pre>
+        <textarea
+          id="code-editor"
+          class="code-editor"
+          spellcheck="false"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          placeholder="# write raza code here..."
+          aria-label="raza source code"
+        ></textarea>
+      </div>
+      <div class="pane-footer">
+        <span class="meta-text">ctrl+enter to analyze</span>
+        <span id="line-count" class="meta-text">1 line</span>
+      </div>
+    </section>
+
+    <section class="pane results-pane" aria-label="analysis results">
+      <div class="pane-header">
+        <span class="pane-title">analysis</span>
+        <div class="phase-strip" aria-label="compiler phases">
+          <span id="phase-lex" class="phase-pill">lexical: -</span>
+          <span id="phase-syn" class="phase-pill">syntax: -</span>
+          <span id="phase-sem" class="phase-pill">semantic: -</span>
+        </div>
+      </div>
+
+      <div id="status-banner" class="status-banner status-idle" role="status" aria-live="polite">
+        <span id="status-text">write raza code or load a sample, then click analyze.</span>
+        <button id="retry-btn" type="button" class="btn btn-secondary btn-small hidden">retry</button>
+      </div>
+
+      <div id="error-panel" class="error-panel hidden" aria-label="compiler errors">
+        <div class="error-panel-head">errors</div>
+        <ul id="error-list" class="error-list"></ul>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="output views">
+        <button id="tab-tokens" type="button" role="tab" aria-selected="true" aria-controls="panel-tokens" class="tab-btn active" data-tab="tokens">
+          tokens <span id="count-tokens" class="tab-count">0</span>
+        </button>
+        <button id="tab-syntax" type="button" role="tab" aria-selected="false" aria-controls="panel-syntax" class="tab-btn" data-tab="syntax">
+          syntax
+        </button>
+        <button id="tab-semantic" type="button" role="tab" aria-selected="false" aria-controls="panel-semantic" class="tab-btn" data-tab="semantic">
+          semantic <span id="count-symbols" class="tab-count">0</span>
+        </button>
+      </div>
+
+      <div class="tab-panels">
+        <div id="panel-tokens" role="tabpanel" aria-labelledby="tab-tokens" class="tab-panel active">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>line</th>
+                  <th>col</th>
+                  <th>type</th>
+                  <th>value</th>
+                </tr>
+              </thead>
+              <tbody id="tokens-body"></tbody>
+            </table>
+          </div>
+          <p id="tokens-empty" class="empty-note">no tokens yet.</p>
+        </div>
+
+        <div id="panel-syntax" role="tabpanel" aria-labelledby="tab-syntax" class="tab-panel">
+          <pre id="ast-output" class="ast-output"></pre>
+          <p id="syntax-empty" class="empty-note">no syntax tree yet.</p>
+        </div>
+
+        <div id="panel-semantic" role="tabpanel" aria-labelledby="tab-semantic" class="tab-panel">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>name</th>
+                  <th>type</th>
+                  <th>line</th>
+                  <th>col</th>
+                </tr>
+              </thead>
+              <tbody id="symbols-body"></tbody>
+            </table>
+          </div>
+          <p id="symbols-empty" class="empty-note">no symbols yet.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
